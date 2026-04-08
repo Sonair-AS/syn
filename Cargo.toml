@@ -35,9 +35,9 @@ proc-macro = ["proc-macro2/proc-macro", "quote?/proc-macro"]
 test = ["syn-test-suite/all-features"]
 
 [dependencies]
-proc-macro2 = { version = "1.0.91", default-features = false }
-quote = { version = "1.0.35", optional = true, default-features = false }
-unicode-ident = "1"
+proc-macro2 = { git = "https://github.com/Sonair-AS/proc-macro2.git" , branch = "certified_subset", default-features = false }
+quote = { git = "https://github.com/Sonair-AS/quote.git" , branch = "certified_subset", optional = true, default-features = false }
+unicode-ident = { git = "https://github.com/Sonair-AS/unicode-ident.git", branch = "certified_subset" }
 
 [dev-dependencies]
 anyhow = "1"
