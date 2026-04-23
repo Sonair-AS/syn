@@ -62,7 +62,7 @@ pub trait IdentExt: Sized + private::Sealed {
     /// the case of an ident which is not a Rust keyword.
     #[cfg(feature = "parsing")]
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
-    #[allow(non_upper_case_globals)]
+    #[allow(non_upper_case_globals)] // Method-like const following syn's peek API convention
     const peek_any: private::PeekFn = private::PeekFn;
 
     /// Strips the raw marker `r#`, if any, from the beginning of an ident.

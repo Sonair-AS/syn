@@ -114,7 +114,7 @@ impl Hash for Lifetime {
 #[cfg(feature = "parsing")]
 pub_if_not_doc! {
     #[doc(hidden)]
-    #[allow(non_snake_case)]
+    #[allow(non_snake_case)] // Constructor named after the type for Token! macro support
     pub fn Lifetime(marker: lookahead::TokenMarker) -> Lifetime {
         match marker {}
     }

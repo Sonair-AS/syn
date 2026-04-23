@@ -777,7 +777,7 @@ pub(crate) mod printing {
 
     #[cfg_attr(docsrs, doc(cfg(feature = "printing")))]
     impl ToTokens for GenericArgument {
-        #[allow(clippy::match_same_arms)]
+        #[allow(clippy::match_same_arms)] // Arms kept separate for clarity: each GenericArgument variant prints independently
         fn to_tokens(&self, tokens: &mut TokenStream) {
             match self {
                 GenericArgument::Lifetime(lt) => lt.to_tokens(tokens),

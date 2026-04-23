@@ -252,8 +252,11 @@
 #![doc(html_root_url = "https://docs.rs/syn/2.0.114")]
 #![cfg_attr(docsrs, feature(doc_cfg), doc(auto_cfg = false))]
 #![deny(unsafe_op_in_unsafe_fn)]
-#![allow(non_camel_case_types)]
+#![allow(non_camel_case_types)] // Token types use lowercase names matching Rust keywords (e.g. `struct`, `fn`)
 #![cfg_attr(not(check_cfg), allow(unexpected_cfgs))]
+// Upstream clippy style overrides: syn's parsing/printing code has a distinctive style
+// that intentionally diverges from clippy defaults. These are documented by the syn
+// maintainer and preserved as-is in our fork.
 #![allow(
     clippy::bool_to_int_with_if,
     clippy::cast_lossless,
@@ -308,7 +311,7 @@
     clippy::used_underscore_binding,
     clippy::wildcard_imports,
 )]
-#![allow(unknown_lints, mismatched_lifetime_syntaxes)]
+#![allow(unknown_lints, mismatched_lifetime_syntaxes)] // Forward-compat for newer Rust editions
 
 extern crate alloc;
 extern crate std;

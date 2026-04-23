@@ -84,6 +84,7 @@ pub(crate) mod parsing {
 
     #[cfg_attr(docsrs, doc(cfg(feature = "parsing")))]
     impl Parse for BinOp {
+        #[allow(clippy::cognitive_complexity)] // Flat if-else chain over all operator tokens; splitting would reduce readability
         fn parse(input: ParseStream) -> Result<Self> {
             if input.peek(Token![+=]) {
                 input.parse().map(BinOp::AddAssign)

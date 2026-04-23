@@ -194,7 +194,8 @@ impl<'a> Speculative for ParseBuffer<'a> {
             }
         }
 
-        // See comment on `cell` in the struct definition.
+        // SAFETY: See comment on `cell` in the ParseBuffer struct definition; lifetime is
+        // erased but the ParseBuffer's own lifetime ensures the cursor remains valid.
         self.cell
             .set(unsafe { mem::transmute::<Cursor, Cursor<'static>>(fork.cursor()) });
     }

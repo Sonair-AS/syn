@@ -319,6 +319,7 @@ pub(crate) mod parsing {
         }
     }
 
+    #[allow(clippy::cognitive_complexity)] // Type parsing requires checking many token patterns in sequence
     pub(crate) fn ambig_ty(
         input: ParseStream,
         allow_plus: bool,

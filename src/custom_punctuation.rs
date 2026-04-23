@@ -79,12 +79,12 @@
 macro_rules! custom_punctuation {
     ($ident:ident, $($tt:tt)+) => {
         pub struct $ident {
-            #[allow(dead_code)]
+            #[allow(dead_code)] // Spans field used by macro consumers, not internally
             pub spans: $crate::custom_punctuation_repr!($($tt)+),
         }
 
         #[doc(hidden)]
-        #[allow(dead_code, non_snake_case)]
+        #[allow(dead_code, non_snake_case)] // Constructor function named after punctuation; may not be called directly
         pub fn $ident<__S: $crate::__private::IntoSpans<$crate::custom_punctuation_repr!($($tt)+)>>(
             spans: __S,
         ) -> $ident {
@@ -173,7 +173,7 @@ macro_rules! impl_clone_for_custom_punctuation {
     ($ident:ident, $($tt:tt)+) => {
         impl $crate::__private::Copy for $ident {}
 
-        #[allow(clippy::expl_impl_clone_on_copy)]
+        #[allow(clippy::expl_impl_clone_on_copy)] // Explicit Clone impl needed alongside Copy for macro-generated types
         impl $crate::__private::Clone for $ident {
             fn clone(&self) -> Self {
                 *self

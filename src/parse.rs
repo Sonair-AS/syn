@@ -380,6 +380,7 @@ pub(crate) fn advance_step_cursor<'c, 'a>(proof: StepCursor<'c, 'a>, to: Cursor<
     // Cursor is covariant in its lifetime parameter so we can cast a
     // Cursor<'c> to one with the shorter lifetime Cursor<'a>.
     let _ = proof;
+    // SAFETY: StepCursor<'c, 'a> existence proves 'c: 'a; Cursor is covariant so shortening is safe.
     unsafe { mem::transmute::<Cursor<'c>, Cursor<'a>>(to) }
 }
 
@@ -390,7 +391,8 @@ pub(crate) fn new_parse_buffer(
 ) -> ParseBuffer {
     ParseBuffer {
         scope,
-        // See comment on `cell` in the struct definition.
+        // SAFETY: See comment on `cell` in the struct definition; lifetime is erased
+        // but the ParseBuffer's own lifetime ensures the cursor remains valid.
         cell: Cell::new(unsafe { mem::transmute::<Cursor, Cursor<'static>>(cursor) }),
         marker: PhantomData,
         unexpected: Cell::new(Some(unexpected)),

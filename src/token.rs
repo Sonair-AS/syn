@@ -212,7 +212,7 @@ macro_rules! define_keywords {
             }
 
             #[doc(hidden)]
-            #[allow(non_snake_case)]
+            #[allow(non_snake_case)] // Constructor named after token type for Token! macro support
             pub fn $name<S: IntoSpans<Span>>(span: S) -> $name {
                 $name {
                     span: span.into_spans(),
@@ -306,12 +306,14 @@ macro_rules! impl_deref_if_len_is_1 {
             type Target = WithSpan;
 
             fn deref(&self) -> &Self::Target {
+                // SAFETY: Self is #[repr(transparent)] over WithSpan; same layout guaranteed.
                 unsafe { &*(self as *const Self).cast::<WithSpan>() }
             }
         }
 
         impl DerefMut for $name {
             fn deref_mut(&mut self) -> &mut Self::Target {
+                // SAFETY: Self is #[repr(transparent)] over WithSpan; same layout guaranteed.
                 unsafe { &mut *(self as *mut Self).cast::<WithSpan>() }
             }
         }
@@ -339,7 +341,7 @@ macro_rules! define_punctuation_structs {
             }
 
             #[doc(hidden)]
-            #[allow(non_snake_case)]
+            #[allow(non_snake_case)] // Constructor named after punctuation type for Token! macro support
             pub fn $name<S: IntoSpans<[Span; $len]>>(spans: S) -> $name {
                 $name {
                     spans: spans.into_spans(),
@@ -448,7 +450,7 @@ macro_rules! define_delimiters {
             }
 
             #[doc(hidden)]
-            #[allow(non_snake_case)]
+            #[allow(non_snake_case)] // Constructor named after delimiter type for Token! macro support
             pub fn $name<S: IntoSpans<DelimSpan>>(span: S) -> $name {
                 $name {
                     span: span.into_spans(),
@@ -576,7 +578,7 @@ pub struct Group {
 }
 
 #[doc(hidden)]
-#[allow(non_snake_case)]
+#[allow(non_snake_case)] // Constructor named after Group type for Token! macro support
 pub fn Group<S: IntoSpans<Span>>(span: S) -> Group {
     Group {
         span: span.into_spans(),

@@ -815,7 +815,7 @@ macro_rules! lit_extra_traits {
         #[cfg(feature = "parsing")]
         pub_if_not_doc! {
             #[doc(hidden)]
-            #[allow(non_snake_case)]
+            #[allow(non_snake_case)] // Constructor named after literal type for Token! macro support
             pub fn $ty(marker: lookahead::TokenMarker) -> $ty {
                 match marker {}
             }
@@ -834,7 +834,7 @@ lit_extra_traits!(LitFloat);
 #[cfg(feature = "parsing")]
 pub_if_not_doc! {
     #[doc(hidden)]
-    #[allow(non_snake_case)]
+    #[allow(non_snake_case)] // Constructor named after literal type for Token! macro support
     pub fn LitBool(marker: lookahead::TokenMarker) -> LitBool {
         match marker {}
     }

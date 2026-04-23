@@ -9,10 +9,11 @@ pub(crate) struct ThreadBound<T> {
     thread_id: ThreadId,
 }
 
+// SAFETY: ThreadBound::get() only returns Some(&T) when called from the original thread,
+// preventing cross-thread access to the inner value.
 unsafe impl<T> Sync for ThreadBound<T> {}
 
-// Send bound requires Copy, as otherwise Drop could run in the wrong place.
-//
+// SAFETY: Send bound requires Copy, as otherwise Drop could run in the wrong place.
 // Today Copy and Drop are mutually exclusive so `T: Copy` implies `T: !Drop`.
 // This impl needs to be revisited if that restriction is relaxed in the future.
 unsafe impl<T: Copy> Send for ThreadBound<T> {}

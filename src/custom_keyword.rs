@@ -89,14 +89,14 @@
 #[macro_export]
 macro_rules! custom_keyword {
     ($ident:ident) => {
-        #[allow(non_camel_case_types)]
+        #[allow(non_camel_case_types)] // Custom keyword struct named after user-provided identifier
         pub struct $ident {
-            #[allow(dead_code)]
+            #[allow(dead_code)] // Span field used by macro consumers, not internally
             pub span: $crate::__private::Span,
         }
 
         #[doc(hidden)]
-        #[allow(dead_code, non_snake_case)]
+        #[allow(dead_code, non_snake_case)] // Constructor function named after keyword; may not be called directly
         pub fn $ident<__S: $crate::__private::IntoSpans<$crate::__private::Span>>(
             span: __S,
         ) -> $ident {
@@ -201,7 +201,7 @@ macro_rules! impl_clone_for_custom_keyword {
     ($ident:ident) => {
         impl $crate::__private::Copy for $ident {}
 
-        #[allow(clippy::expl_impl_clone_on_copy)]
+        #[allow(clippy::expl_impl_clone_on_copy)] // Explicit Clone impl needed alongside Copy for macro-generated types
         impl $crate::__private::Clone for $ident {
             fn clone(&self) -> Self {
                 *self
